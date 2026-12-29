@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Yandex 360 MCP · Wiki, Tracker and Forms",
+    "title": "DSH Plugin: Yandex 360 · Wiki, Tracker and Forms",
     "description": "Connects the official Yandex 360 MCP servers — Wiki, Tracker and Forms — as separate connectors you can enable and configure one by one. The built-in write gate asks for your confirmation before any data change (configurable mode: ask / deny / off). Tokens are entered once in settings and kept in the private DSH credential store; the plugin never stores or sends them anywhere else. Unofficial community plugin, not affiliated with Yandex.",
     "detail": "docs/DETAIL.md"
   }

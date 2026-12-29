@@ -1,4 +1,4 @@
-# Yandex 360 MCP · Wiki, Tracker and Forms
+# DSH-плагин: Yandex 360 · Wiki, Tracker and Forms
 
 Неофициальный плагин сообщества, не связанный с Яндексом.
 
