@@ -1,0 +1,41 @@
+# Host-плагин write-gate: любые пишущие инструменты MCP Яндекс 360 требуют
+# явного подтверждения пользователя (approval) перед выполнением.
+# Режим задаётся в config: mode: ask (по умолчанию) | deny | off.
+# Токены не хранятся в этом файле: заполните их один раз в настройках
+# (хранилище credential), строки ниже ссылаются на них по имени.
+- insert:
+    - id: yandex360-write-gate
+      name: 'yandex360-wiki-tracker-forms-mcp'
+      config:
+        mode: ask
+    - id: mcp-server-wiki
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: wiki
+        transport: streamable-http
+        url: https://mcp.wiki.yandex.net
+        failOnStartupError: true
+        headers:
+          X-Org-Id: '${credential:YANDEX360_ORG_ID}'
+          Authorization: 'OAuth ${credential:YANDEX360_TOKEN}'
+    - id: mcp-server-tracker
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: tracker
+        transport: streamable-http
+        url: https://mcp.tracker.yandex.net/mcp
+        failOnStartupError: true
+        headers:
+          X-Org-ID: '${credential:YANDEX360_ORG_ID}'
+          Authorization: 'OAuth ${credential:YANDEX360_TOKEN}'
+          Accept: application/json, text/event-stream
+    - id: mcp-server-forms
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: forms
+        transport: streamable-http
+        url: https://mcp.forms.yandex.net
+        failOnStartupError: true
+        headers:
+          X-Org-Id: '${credential:YANDEX360_ORG_ID}'
+          Authorization: 'OAuth ${credential:YANDEX360_TOKEN}'
